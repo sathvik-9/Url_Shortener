@@ -22,6 +22,20 @@ Install JDK 21 and Docker with Docker Compose. Use the included Maven Wrapper to
 
 The API listens at `http://localhost:8081`. The Compose configuration creates the `url_shortener_db` database on port `5432`. Spring Boot reads the connection settings from `src/main/resources/application.properties`.
 
+## React frontend
+
+With Spring Boot running, use Node.js 20.19+ or 22.12+ and run these commands from the project directory.
+
+```sh
+cd frontend
+npm install
+npm run dev
+```
+
+Open the URL printed by Vite, normally `http://localhost:5173`. Vite forwards `/urls` requests to Spring Boot on port `8081`. Copied links use the frontend's address, so recipients need access to that frontend and its API. The frontend resolves each code through the API before opening the destination.
+
+Run `npm run build` from `frontend` to generate `frontend/dist`. For production hosting, serve the build and route `/urls` on the same origin to Spring Boot.
+
 ## API
 
 | Method | Path | Behavior | Success |
